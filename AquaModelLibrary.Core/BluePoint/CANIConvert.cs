@@ -21,25 +21,28 @@ namespace AquaModelLibrary.Core.BluePoint
             aqm.moHeader.unkInt0 = 0x2;
             aqm.moHeader.testString.SetString("test");
 
-            for(int i = 0; i < meshCount; i++)
+            if(cskl.names.morphTargetNames != null)
             {
-                var keyDataList = new List<MorphKeyData>();
-                foreach (var key in morphDict.Keys)
+                for (int i = 0; i < meshCount; i++)
                 {
-                    MorphKeyData kd = new();
-                    kd.channelName = $"morph_{key}";
-                    if (cskl.names.morphTargetNames.names.Count > key)
+                    var keyDataList = new List<MorphKeyData>();
+                    foreach (var key in morphDict.Keys)
                     {
-                        kd.channelName = cskl.names.morphTargetNames.names[key];
+                        MorphKeyData kd = new();
+                        kd.channelName = $"morph_{key}";
+                        if (cskl.names.morphTargetNames.names.Count > key)
+                        {
+                            kd.channelName = cskl.names.morphTargetNames.names[key];
+                        }
+                        kd.weightKeyFrames.AddRange(morphDict[key]);
+                        for (int f = 0; f < morphDict[key].Count; f++)
+                        {
+                            kd.weightTimes.Add(f);
+                        }
+                        keyDataList.Add(kd);
                     }
-                    kd.weightKeyFrames.AddRange(morphDict[key]);
-                    for (int f = 0; f < morphDict[key].Count; f++)
-                    {
-                        kd.weightTimes.Add(f);
-                    }
-                    keyDataList.Add(kd);
+                    aqm.morphKeyDataListList.Add(keyDataList);
                 }
-                aqm.morphKeyDataListList.Add(keyDataList);
             }
 
             for(int i = 0; i < cskl.names.skeletonNames.names.Count; i++)
