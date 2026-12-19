@@ -14,10 +14,13 @@ namespace AquaModelLibrary.Data.BluePoint
 
         public CLength(int trueLen)
         {
-            var divCount = trueLen / 0x80;
-            var rem = trueLen % 0x80;
-            length = rem + 0x80;
-            lengthAddition0 = (byte)divCount;
+            SetTrueLength(trueLen);
+        }
+
+        public CLength(int trueLen, BPEra _era)
+        {
+            SetTrueLength(trueLen);
+            era = _era;
         }
 
         public CLength(BufferedStreamReaderBE<MemoryStream> sr, BPEra newEra)
@@ -47,6 +50,14 @@ namespace AquaModelLibrary.Data.BluePoint
                 default:
                     throw new NotImplementedException();
             }
+        }
+
+        private void SetTrueLength(int trueLen)
+        {
+            var divCount = trueLen / 0x80;
+            var rem = trueLen % 0x80;
+            length = rem + 0x80;
+            lengthAddition0 = (byte)divCount;
         }
 
         public byte[] GetBytes(BPEra era)

@@ -11,6 +11,7 @@ namespace AquaModelLibrary.Data.BluePoint.CGPR
         public CFooter cfooter;
         public int cgprObjCount;
         public int int_04; //For 0 count cgpr
+        public long taggedEnd;
 
         public CGPR()
         {
@@ -29,26 +30,28 @@ namespace AquaModelLibrary.Data.BluePoint.CGPR
         private void Read(BufferedStreamReaderBE<MemoryStream> sr)
         {
             var cgprObjCount = sr.Read<int>();
+            var bookmark = sr.Position;
 
-            //Should just be an empty cgpr
-            if (cgprObjCount == 0)
+            //Read footer to get version
+            sr.Seek(sr.BaseStream.Length - 0xC, SeekOrigin.Begin);
+            cfooter = sr.Read<CFooter>();
+            switch(cfooter.version)
             {
-                int_04 = sr.Read<int>();
-                cfooter = sr.Read<CFooter>();
-                return; 
+                case 0x86:
+                    era = BPEra.DemonsSouls;
+                    break;
+                default:
+                    era = BPEra.SOTC;
+                    break;
             }
+            sr.Seek(bookmark, SeekOrigin.Begin);
 
-            era = BPEra.None;
-            for(int i = 0; i < cgprObjCount; i++)
+            //Read main objects
+            for (int i = 0; i < cgprObjCount; i++)
             {
-                objects.Add(CGPRObject.ReadObject(sr, era));
-                if(i == 0 && objects[i] != null)
-                {
-                    era = objects[i].era;
-                }
+                objects.Add(new CGPRObject(sr, era));
             }
-
-            var taggedEnd = sr.Position;
+            taggedEnd = sr.Position;
 
             //Read metadata
             var metaDataCount = sr.Read<int>();

@@ -27,11 +27,11 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
 
             flags = sr.Read<int>();
             size = sr.Read<int>();
-            unk0 = sr.Read<int>();
 
             buffer.AddRange(sr.ReadBytes(sr.Position, size));
             sr.Seek(size, System.IO.SeekOrigin.Current);
 
+            unk0 = sr.Read<int>();
             nextSize = sr.Read<int>();
             buffer2.AddRange(sr.ReadBytes(sr.Position, nextSize));
             sr.Seek(nextSize, System.IO.SeekOrigin.Current);

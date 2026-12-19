@@ -1,7 +1,5 @@
-﻿using AquaModelLibrary.Data.BluePoint.CGPR;
-using AquaModelLibrary.Helpers.Readers;
+﻿using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
-using System.ComponentModel;
 using System.Numerics;
 
 namespace AquaModelLibrary.Data.BluePoint.CMSH
@@ -92,7 +90,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
                             continue;
                         }
                         int column = BitOperations.PopCount((uint)entry.vertMask & ((1u << bit) - 1));
-                        map.vertDeltaOffsets.Add(j * 32 * bit, faceoffset + column * stride);
+                        map.vertDeltaOffsets.Add(j * 32 + bit, faceoffset + column * stride);
                     }
                     mapList.Add(map);
                 }

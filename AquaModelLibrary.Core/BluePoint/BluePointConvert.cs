@@ -63,7 +63,7 @@ namespace AquaModelLibrary.Core.BluePoint
         /// <summary>
         /// Takes a path for a CMDL or CMSH and does the legwork to convert either and their textures to .fbx and .dds
         /// </summary>
-        public static void ConvertCMDLCMSH(string filePath)
+        public static void ConvertCMDLCMSH(string filePath, List<string> caniFiles)
         {
             string outPath = "";
             List<string> outNames = new List<string>();
@@ -161,6 +161,7 @@ namespace AquaModelLibrary.Core.BluePoint
             });
 
             //Convert from CMSH paths
+            List<AquaMotion> aqms = new();
             for(int i = 0; i < cmshPaths.Count; i++)
             {
                 var mshPath = cmshPaths[i];
@@ -168,18 +169,102 @@ namespace AquaModelLibrary.Core.BluePoint
 
                 if (File.Exists(mshPath))
                 {
-                    var aqp = ConvertCMSH(mshPath, materialDict, out var aqn);
+                    var aqp = ConvertCMSH(mshPath, materialDict, caniFiles, aqms, out var aqn);
                     if (aqp != null)
                     {
                         aqp.ConvertToPSO2Model(true, false, false, true, false, false, false, true);
                         aqp.ConvertToLegacyTypes();
                         aqp.CreateTrueVertWeights();
 
-                        FbxExporterNative.ExportToFile(aqp, aqn, new List<AquaMotion>(), Path.Combine(outPath, Path.ChangeExtension(outName, ".fbx")), new List<string>(), new List<Matrix4x4>(), false, (int)CoordSystem.OpenGL);
+                        FbxExporterNative.ExportToFile(aqp, aqn, aqms, Path.Combine(outPath, Path.ChangeExtension(outName, ".fbx")), caniFiles.ConvertAll(x => Path.GetFileNameWithoutExtension(x)), new List<Matrix4x4>(), false, (int)CoordSystem.OpenGL);
                     }
                 }
             }
+        }
 
+        public static void ConvertCMDLCMSHLite(string filePath, List<string> caniFiles)
+        {
+            string outPath = "";
+            List<string> outNames = new List<string>();
+            Dictionary<string, CMAT> materialDict = new Dictionary<string, CMAT>();
+            List<string> cmshPaths = new List<string>();
+            List<string> uniqueTexNames = new List<string>();
+
+            string rootPath = PSUtility.GetPSRootPath(filePath);
+            if (filePath.EndsWith(".cmdl"))
+            {
+                var cmdl = new CMDL(File.ReadAllBytes(filePath));
+                var cmatMap = cmdl.GetCMATMaterialMap();
+                foreach (var cmatSet in cmatMap)
+                {
+                    var cmatPath = Path.Combine(rootPath, cmatSet.Value.Substring(2)).Replace("/", "\\");
+                    var cmatPathCmn = cmatPath.Replace("****", "_cmn");
+                    var cmatPathPs5 = cmatPath.Replace("****", "_ps5");
+                    var cmatPathPs4 = cmatPath.Replace("****", "_ps4");
+                    if (File.Exists(cmatPathCmn))
+                    {
+                        cmatPath = cmatPathCmn;
+                    }
+                    else if (File.Exists(cmatPathPs5))
+                    {
+                        cmatPath = cmatPathPs5;
+                    }
+                    else if (File.Exists(cmatPathPs4))
+                    {
+                        cmatPath = cmatPathPs4;
+                    }
+
+                    if (File.Exists(cmatPath))
+                    {
+                        var cmat = new CMAT(File.ReadAllBytes(cmatPath));
+                        materialDict.Add(cmatSet.Key, cmat);
+
+                        foreach (var texName in cmat.texNames)
+                        {
+                            if (!uniqueTexNames.Contains(texName))
+                            {
+                                uniqueTexNames.Add(texName);
+                            }
+                        }
+                    }
+                    else
+                    {
+                        materialDict.Add(cmatSet.Key, null);
+                    }
+                }
+                foreach (var cmshPartialPath in cmdl.GetCMeshReferences())
+                {
+                    cmshPaths.Add(Path.Combine(rootPath, cmshPartialPath.Substring(2).Replace("****", "_cmn")).Replace("/", "\\"));
+                }
+            }
+            else if (filePath.EndsWith(".cmsh"))
+            {
+                cmshPaths.Add(filePath);
+            }
+            else
+            {
+                return;
+            }
+
+            //Convert from CMSH paths
+            List<AquaMotion> aqms = new();
+            for (int i = 0; i < caniFiles.Count; i++)
+            {
+                var mshPath = cmshPaths[0];
+
+                if (File.Exists(mshPath))
+                {
+                    var aqp = ConvertCMSH(mshPath, materialDict, caniFiles, aqms, out var aqn);
+                    if (aqp != null)
+                    {
+                        aqp.ConvertToPSO2Model(true, false, false, true, false, false, false, true);
+                        aqp.ConvertToLegacyTypes();
+                        aqp.CreateTrueVertWeights();
+
+                        FbxExporterNative.ExportToFile(aqp, aqn, new List<AquaMotion>() { aqms[i] }, Path.Combine(outPath, Path.ChangeExtension(caniFiles[i], ".fbx")), new List<string>() { $"{Path.GetFileNameWithoutExtension(caniFiles[i])}" }, new List<Matrix4x4>(), false, (int)CoordSystem.OpenGL);
+                    }
+                }
+            }
         }
 
         public static void ConvertCTXR(string ctxrPath)
@@ -194,7 +279,7 @@ namespace AquaModelLibrary.Core.BluePoint
         /// <summary>
         /// Takes in a CMSH path, a dictionary of CMATs, and outputs an AquaObject and AquaNode
         /// </summary>
-        public static AquaObject ConvertCMSH(string filePath, Dictionary<string, CMAT> materialDict, out AquaNode aqn)
+        public static AquaObject ConvertCMSH(string filePath, Dictionary<string, CMAT> materialDict, List<string> caniPaths, List<AquaMotion> aqmList, out AquaNode aqn)
         {
             string modelPath = Path.GetDirectoryName(filePath);
             var aboveModelPath = Path.GetDirectoryName(modelPath);
@@ -205,7 +290,7 @@ namespace AquaModelLibrary.Core.BluePoint
             }
             var cmshBytes = File.ReadAllBytes(filePath);
             var cmsh = new CMSH(cmshBytes);
-            return CMDLToAqua(cmsh, materialDict, cmtlPath, modelPath, out aqn);
+            return CMDLToAqua(cmsh, materialDict, cmtlPath, modelPath, caniPaths, aqmList, out aqn);
         }
 
         /// <summary>
@@ -489,7 +574,7 @@ namespace AquaModelLibrary.Core.BluePoint
             return new CANI(File.ReadAllBytes(filePath));
         }
 
-        public static AquaObject CMDLToAqua(CMSH msh, Dictionary<string, CMAT> materialDict, string cmtlPath, string modelPath, out AquaNode aqn)
+        public static AquaObject CMDLToAqua(CMSH msh, Dictionary<string, CMAT> materialDict, string cmtlPath, string modelPath, List<string> caniPaths, List<AquaMotion> aqmList, out AquaNode aqn)
         {
             List<string> objList = new List<string>();
             if (msh.header == null || msh.header.variantFlag2 == 0x41)
@@ -626,11 +711,36 @@ namespace AquaModelLibrary.Core.BluePoint
                 }
             }
 
+            //Vertex Morphs/BlendShapes
+            var deltas = mesh.GetMorphDelta();
+            foreach (var key in deltas.Keys)
+            {
+                string name = $"morph_{key}";
+                if (cskl.names.morphTargetNames.names.Count > key)
+                {
+                    name = cskl.names.morphTargetNames.names[key];
+                }
+                vtxl.blendTargetChannelNames.Add(name);
+
+                var deltaSet = deltas[key];
+                List<Vector3> deltaList = new List<Vector3>();
+                for (int v = 0; v < vtxl.vertPositions.Count; v++)
+                {
+                    if(deltaSet.TryGetValue(v, out Vector3 value))
+                    {
+                        deltaList.Add(value);
+                    } else
+                    {
+                        deltaList.Add(new Vector3());
+                    }
+                }
+                vtxl.blendTargetDeltas.Add(deltaList);
+            }
+
             vtxl.convertToLegacyTypes();
             aqp.vtxeList.Add(VTXE.ConstructFromVTXL(vtxl, out int vc));
 
             //Face data
-
             //Do by vertex order if there's no faces
             if (mesh.faceData.faceList.Count == 0)
             {
@@ -798,6 +908,13 @@ namespace AquaModelLibrary.Core.BluePoint
                 {
                     aqp.tempTris.Add(genMesh);
                     aqp.vtxlList.Add(matVtxl);
+                }
+            }
+            if (cskl != null && (aqmList == null || aqmList.Count == 0) && caniPaths.Count > 0)
+            {
+                foreach (var path in caniPaths)
+                {
+                    aqmList.Add(CANIConvert.CANIToAquaMotion(cskl, new CANI(File.ReadAllBytes(path)), aqp.tempTris.Count));
                 }
             }
 
