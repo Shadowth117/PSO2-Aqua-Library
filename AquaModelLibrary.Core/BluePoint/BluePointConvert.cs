@@ -18,6 +18,8 @@ namespace AquaModelLibrary.Core.BluePoint
 {
     public class BluePointConvert
     {
+        public static bool convertOnlyTopModel = false;
+
         public static void ReadFileTest(string filePath, out int start)
         {
             using (MemoryStream stream = new MemoryStream(File.ReadAllBytes(filePath)))
@@ -177,12 +179,17 @@ namespace AquaModelLibrary.Core.BluePoint
                         aqp.CreateTrueVertWeights();
 
                         FbxExporterNative.ExportToFile(aqp, aqn, aqms, Path.Combine(outPath, Path.ChangeExtension(outName, ".fbx")), caniFiles.ConvertAll(x => Path.GetFileNameWithoutExtension(x)), new List<Matrix4x4>(), false, (int)CoordSystem.OpenGL);
+
+                        if(convertOnlyTopModel)
+                        {
+                            return;
+                        }
                     }
                 }
             }
         }
 
-        public static void ConvertCMDLCMSHLite(string filePath, List<string> caniFiles)
+        public static void ConvertCMDLCMSHPerAnim(string filePath, List<string> caniFiles)
         {
             string outPath = "";
             List<string> outNames = new List<string>();
