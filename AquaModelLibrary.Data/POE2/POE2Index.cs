@@ -1,8 +1,6 @@
 ﻿using AquaModelLibrary.Helpers;
 using AquaModelLibrary.Helpers.Readers;
-using System.Diagnostics;
 using System.Text;
-using UnluacNET;
 
 namespace AquaModelLibrary.Data.POE2
 {
@@ -15,22 +13,28 @@ namespace AquaModelLibrary.Data.POE2
         public List<TextBlockInfo> textBlockInfoList = new List<TextBlockInfo>();
         public byte[] textBlob = null;
         public POE2Index() { }
-        public POE2Index(byte[] file)
+        public POE2Index(byte[] file, POE2Index index = null)
         {
             using (MemoryStream stream = new MemoryStream(file))
             using (var streamReader = new BufferedStreamReaderBE<MemoryStream>(stream))
             {
-                Read(streamReader);
+                Read(streamReader, index);
             }
         }
 
-        public POE2Index(BufferedStreamReaderBE<MemoryStream> sr)
+        public POE2Index(BufferedStreamReaderBE<MemoryStream> sr, POE2Index index = null)
         {
-            Read(sr);
+            Read(sr, index);
         }
 
-        public void Read(BufferedStreamReaderBE<MemoryStream> sr)
+        public void Read(BufferedStreamReaderBE<MemoryStream> sr, POE2Index _index = null)
         {
+            //Supplementary indices use the main index's textBlob and info for whatever reason
+            if(_index != null)
+            {
+                textBlob = _index.textBlob;
+                textBlockInfoList = _index.textBlockInfoList;
+            }
             var fileCount = sr.ReadBE<int>();
             for(int i = 0; i < fileCount; i++)
             {
@@ -45,61 +49,72 @@ namespace AquaModelLibrary.Data.POE2
                 fileHeaderList.Add(fileHeader);
                 fileHeaderDict.Add(fileHeader.hash, fileHeader);
             }
-            var textBlockCount = sr.ReadBE<int>();
-            for (int i = 0; i < textBlockCount; i++)
-            {
-                textBlockInfoList.Add(new TextBlockInfo(sr));
-            }
-            var textBlobStart = sr.Position;
 
-            //Yes, to be clear this is a compressed blob within the already compressed index. Maybe at some point the index wasn't oodled?
-            textBlob = POE2ArchiveUtility.DecompressArchive(sr.ReadBytesSeek((int)(sr.BaseStream.Length - textBlobStart)))[0].file;
-
-            // Based on implementation in https://github.com/aianlinb/VisualGGPK2
-            using (MemoryStream stream = new MemoryStream(textBlob))
-            using (var streamReader = new BufferedStreamReaderBE<MemoryStream>(stream))
+            //high and low indexs files end before the textblockinfo reads
+            if (textBlob == null && (sr.BaseStream.Length - sr.Position) > 0)
             {
-                for (int i = 0; i < textBlockInfoList.Count; i++)
+                var textBlockCount = sr.ReadBE<int>();
+                for (int i = 0; i < textBlockCount; i++)
                 {
-                    var textBlockInfo = textBlockInfoList[i];
-                    List<string> currentTextList = new List<string>();
-                    bool shouldReset = false;
+                    textBlockInfoList.Add(new TextBlockInfo(sr));
+                }
+                var textBlobStart = sr.Position;
 
-                    streamReader.Seek(textBlockInfo.textBlockOffset, SeekOrigin.Begin);
-                    while (streamReader.Position <= textBlockInfo.textBlockOffset + textBlockInfo.blockSize - 0x4)
+                //Yes, to be clear this is a compressed blob within the already compressed index. Maybe at some point the index wasn't oodled?
+                textBlob = POE2ArchiveUtility.DecompressArchive(sr.ReadBytesSeek((int)(sr.BaseStream.Length - textBlobStart)))[0].file;
+            }
+
+            if(textBlob != null)
+            {
+                // Based on implementation in https://github.com/aianlinb/VisualGGPK2
+                using (MemoryStream stream = new MemoryStream(textBlob))
+                using (var streamReader = new BufferedStreamReaderBE<MemoryStream>(stream))
+                {
+                    for (int i = 0; i < textBlockInfoList.Count; i++)
                     {
-                        int index = streamReader.ReadBE<int>();
-                        if(index == 0)
-                        {
-                            shouldReset = !shouldReset;
-                            if(shouldReset)
-                            {
-                                currentTextList.Clear();
-                            }
-                        } else
-                        {
-                            index -= 1;
+                        var textBlockInfo = textBlockInfoList[i];
+                        List<string> currentTextList = new List<string>();
+                        bool shouldReset = false;
 
-                            var posFirst = streamReader.Position;
-                            var filePath = streamReader.ReadCStringSeek(Math.Min(0x100, textBlockInfo.blockSize));
-                            var posAfter = streamReader.Position;
-
-                            if (index < currentTextList.Count)
+                        streamReader.Seek(textBlockInfo.textBlockOffset, SeekOrigin.Begin);
+                        while (streamReader.Position <= textBlockInfo.textBlockOffset + textBlockInfo.blockSize - 0x4)
+                        {
+                            int index = streamReader.ReadBE<int>();
+                            if (index == 0)
                             {
-                                filePath = currentTextList[index] + filePath;
+                                shouldReset = !shouldReset;
+                                if (shouldReset)
+                                {
+                                    currentTextList.Clear();
+                                }
                             }
-                            if(shouldReset)
+                            else
                             {
-                                currentTextList.Add(filePath);
-                            } else
-                            {
-                                var fileHash = GetNameHash(filePath);
-                                if(fileHeaderDict.ContainsKey(fileHash))
+                                index -= 1;
+
+                                var posFirst = streamReader.Position;
+                                var filePath = streamReader.ReadCStringSeek(Math.Min(0x100, textBlockInfo.blockSize));
+                                var posAfter = streamReader.Position;
+
+                                if (index < currentTextList.Count)
                                 {
-                                    fileHeaderDict[fileHash].virtualFilePath = filePath;
-                                } else
+                                    filePath = currentTextList[index] + filePath;
+                                }
+                                if (shouldReset)
                                 {
-                                    //Debug.WriteLine($"Unable to find hash {fileHash.ToString("X")}, path: {filePath}");
+                                    currentTextList.Add(filePath);
+                                }
+                                else
+                                {
+                                    var fileHash = GetNameHash(filePath);
+                                    if (fileHeaderDict.ContainsKey(fileHash))
+                                    {
+                                        fileHeaderDict[fileHash].virtualFilePath = filePath;
+                                    }
+                                    else
+                                    {
+                                        //Debug.WriteLine($"Unable to find hash {fileHash.ToString("X")}, path: {filePath}");
+                                    }
                                 }
                             }
                         }
