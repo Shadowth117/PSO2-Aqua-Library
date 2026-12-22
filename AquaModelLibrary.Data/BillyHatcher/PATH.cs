@@ -101,10 +101,10 @@ namespace AquaModelLibrary.Data.BillyHatcher
                 pathInfo.isObjectPath = sr.Read<byte>();
                 pathInfo.lengthsCount = sr.ReadBE<ushort>();
                 pathInfo.id = sr.ReadBE<int>();
-                pathInfo.isLiquidCurrent = sr.Read<byte>();
                 pathInfo.unkFlag0 = sr.Read<byte>();
                 pathInfo.unkFlag1 = sr.Read<byte>();
                 pathInfo.unkFlag2 = sr.Read<byte>();
+                pathInfo.isLiquidCurrent = sr.Read<byte>();
                 pathInfo.totalLength = sr.ReadBE<float>();
                 pathInfo.definitionOffset = sr.ReadBE<int>();
                 pathInfo.lengthsOffset = sr.ReadBE<int>();
@@ -261,10 +261,10 @@ namespace AquaModelLibrary.Data.BillyHatcher
                 outBytes.Add(pathInfo.isObjectPath);
                 outBytes.AddValue((ushort)pathInfo.lengthsList.Count);
                 outBytes.AddValue(pathInfo.id);
-                outBytes.Add((byte)pathInfo.isLiquidCurrent);
                 outBytes.Add(pathInfo.unkFlag0);
                 outBytes.Add(pathInfo.unkFlag1);
                 outBytes.Add(pathInfo.unkFlag2);
+                outBytes.Add(pathInfo.isLiquidCurrent);
                 outBytes.AddValue(pathInfo.totalLength);
                 offsets.Add(outBytes.Count);
                 outBytes.ReserveInt($"PathInfoDefs{i}Offset");
@@ -407,10 +407,10 @@ namespace AquaModelLibrary.Data.BillyHatcher
             /// <summary>
             /// Only used for the Forest Village river in retail.
             /// </summary>
-            public byte isLiquidCurrent;
             public byte unkFlag0;
             public byte unkFlag1;
             public byte unkFlag2;
+            public byte isLiquidCurrent;
             public float totalLength;
             public int definitionOffset;
             public int lengthsOffset;
