@@ -2,7 +2,7 @@
 using AquaModelLibrary.Helpers.MathHelpers;
 using System.Diagnostics;
 using System.Numerics;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 using static AquaModelLibrary.Helpers.MiscHelpers;
 using AquaModelLibrary.Helpers.PSO2;
 using AquaModelLibrary.Helpers;
@@ -235,7 +235,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     break;
                                 case 0x13:
                                 case 0x99: //Nova
-                                    vertPositions.Add(new Vector3(streamReader.Read<Half>(), streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    vertPositions.Add(new Vector3((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     var fillerHalf = streamReader.Read<ushort>(); //Technically another half float. Should always be 1.
                                     break;
                                 default:
@@ -265,7 +265,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     vertNormalsNGS.Add(streamReader.ReadBE4Shorts());
                                     break;
                                 case 0x13:
-                                    vertNormals.Add(new Vector3(streamReader.Read<Half>(), streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    vertNormals.Add(new Vector3((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     var fillerHalf = streamReader.Read<ushort>(); //Technically another half float. Should always be 1.
                                     break;
                                 default:
@@ -291,7 +291,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     uv1ListNGS.Add(streamReader.ReadBE2Shorts());
                                     break;
                                 case 0x12:
-                                    uv1List.Add(new Vector2(streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    uv1List.Add(new Vector2((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     break;
                                 case 0x99: //For nova
                                     uv1List.Add(UshortsToVector2(streamReader.ReadBE2Ushorts()));
@@ -310,7 +310,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     uv2ListNGS.Add(streamReader.ReadBE2Shorts());
                                     break;
                                 case 0x12:
-                                    uv2List.Add(new Vector2(streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    uv2List.Add(new Vector2((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     break;
                                 case 0x99: //For nova
                                     uv2List.Add(UshortsToVector2(streamReader.ReadBE2Ushorts()));
@@ -329,7 +329,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     uv3ListNGS.Add(streamReader.ReadBE2Shorts());
                                     break;
                                 case 0x12:
-                                    uv3List.Add(new Vector2(streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    uv3List.Add(new Vector2((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     break;
                                 case 0x99: //For nova
                                     uv3List.Add(UshortsToVector2(streamReader.ReadBE2Ushorts()));
@@ -348,7 +348,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     uv4ListNGS.Add(streamReader.ReadBE2Shorts());
                                     break;
                                 case 0x12:
-                                    uv4List.Add(new Vector2(streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    uv4List.Add(new Vector2((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     break;
                                 case 0x99: //For nova
                                     uv4List.Add(UshortsToVector2(streamReader.ReadBE2Ushorts()));
@@ -367,7 +367,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     vertTangentListNGS.Add(streamReader.ReadBE4Shorts());
                                     break;
                                 case 0x13:
-                                    vertTangentList.Add(new Vector3(streamReader.Read<Half>(), streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    vertTangentList.Add(new Vector3((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     var fillerHalf = streamReader.Read<ushort>(); //Technically another half float. Should always be 1.
                                     break;
                                 default:
@@ -384,7 +384,7 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                                     vertBinormalListNGS.Add(streamReader.ReadBE4Shorts());
                                     break;
                                 case 0x13:
-                                    vertBinormalList.Add(new Vector3(streamReader.Read<Half>(), streamReader.Read<Half>(), streamReader.Read<Half>()));
+                                    vertBinormalList.Add(new Vector3((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                                     var fillerHalf = streamReader.Read<ushort>(); //Technically another half float. Should always be 1.
                                     break;
                                 default:

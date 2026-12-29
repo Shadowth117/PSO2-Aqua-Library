@@ -1,7 +1,7 @@
 ﻿using AquaModelLibrary.Data.DataTypes.SetLengthStrings;
 using AquaModelLibrary.Helpers.Readers;
 using System.Numerics;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 
 namespace AquaModelLibrary.Data.AM2.BorderBreakPS4
 {
@@ -287,7 +287,7 @@ namespace AquaModelLibrary.Data.AM2.BorderBreakPS4
                         streamReader.Seek(modelOffs + mesh.header.vertNormalsOffset, SeekOrigin.Begin);
                         for (int v = 0; v < mesh.header.vertCount; v++)
                         {
-                            mesh.vertNormals.Add(new Vector3(streamReader.Read<Half>(), streamReader.Read<Half>(), streamReader.Read<Half>()));
+                            mesh.vertNormals.Add(new Vector3((float)streamReader.Read<Half>(), (float)streamReader.Read<Half>(), (float)streamReader.Read<Half>()));
                         }
                     }
 

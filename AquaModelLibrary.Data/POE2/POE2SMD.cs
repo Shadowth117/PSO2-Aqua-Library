@@ -3,7 +3,7 @@ using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Helpers.Readers;
 using System.Numerics;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 using static AquaModelLibrary.Data.POE2.POE2SMD;
 
 namespace AquaModelLibrary.Data.POE2
@@ -187,15 +187,15 @@ namespace AquaModelLibrary.Data.POE2
                         }
                         if ((vertexFormat & VertexData.Normal) > 0)
                         {
-                            vertex.normal = new Quaternion(sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>());
+                            vertex.normal = new Quaternion((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>());
                         }
                         if ((vertexFormat & VertexData.UV) > 0)
                         {
-                            vertex.uv1 = new Vector2(sr.ReadBE<Half>(), sr.ReadBE<Half>());
+                            vertex.uv1 = new Vector2((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>());
                         }
                         if ((vertexFormat & VertexData.UV2) > 0)
                         {
-                            vertex.uv2 = new Vector2(sr.ReadBE<Half>(), sr.ReadBE<Half>());
+                            vertex.uv2 = new Vector2((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>());
                         }
                         if ((vertexFormat & VertexData.Weights) > 0)
                         {
