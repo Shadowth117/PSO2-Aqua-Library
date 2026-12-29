@@ -49,15 +49,6 @@ namespace AquaModelLibrary.Helpers.DataTypes.SetLengthStrings
         {
             fixed (byte* arr = stringArray)
             {
-                string finalText;
-
-                int end = GetLength();
-                byte[] text = new byte[end];
-                for (int i = 0; i < end; i++)
-                {
-                    text[i] = stringArray[i];
-                }
-                finalText = Encoding.UTF8.GetString(text);
                 return GetPSO2String(arr, GetLength());
             }
         }
