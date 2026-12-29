@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes.SetLengthStrings;
+﻿using AquaModelLibrary.Helpers.DataTypes.SetLengthStrings;
 
 namespace AquaModelLibrary.Data.Nova.Structures
 {

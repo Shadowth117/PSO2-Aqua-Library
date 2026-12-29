@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes;
+﻿using AquaModelLibrary.Helpers.DataTypes;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaNodeData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
@@ -7,7 +7,7 @@ using AquaModelLibrary.Helpers.MathHelpers;
 using SoulsFormats;
 using SoulsFormats.Other;
 using System.Numerics;
-using static AquaModelLibrary.Data.DataTypes.Vector3Int;
+using static AquaModelLibrary.Helpers.DataTypes.Vector3Int;
 
 namespace AquaModelLibrary.Core.FromSoft.MetalWolfChaos
 {

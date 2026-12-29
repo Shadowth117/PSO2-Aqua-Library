@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes.SetLengthStrings;
+﻿using AquaModelLibrary.Helpers.DataTypes.SetLengthStrings;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaMotionData;
 using AquaModelLibrary.Helpers.MathHelpers;

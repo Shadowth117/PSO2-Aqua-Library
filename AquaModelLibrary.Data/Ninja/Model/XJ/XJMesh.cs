@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes;
+﻿using AquaModelLibrary.Helpers.DataTypes;
 using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
 using System.Diagnostics;

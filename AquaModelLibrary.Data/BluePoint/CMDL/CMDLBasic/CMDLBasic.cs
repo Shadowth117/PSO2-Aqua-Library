@@ -1,5 +1,5 @@
 ﻿using AquaModelLibrary.Data.BluePoint.CMSH;
-using AquaModelLibrary.Data.DataTypes;
+using AquaModelLibrary.Helpers.DataTypes;
 using AquaModelLibrary.Helpers.Readers;
 using System.Diagnostics;
 using System.Numerics;

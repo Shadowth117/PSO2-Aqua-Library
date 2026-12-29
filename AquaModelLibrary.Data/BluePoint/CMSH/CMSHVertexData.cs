@@ -1,10 +1,10 @@
-﻿using AquaModelLibrary.Data.DataTypes;
+﻿using AquaModelLibrary.Helpers.DataTypes;
 using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
 using System.Diagnostics;
 using System.Numerics;
 using System.Text;
-//using Half = AquaModelLibrary.Data.DataTypes.Half;
+//using Half = AquaModelLibrary.Helpers.DataTypes.Half;
 using Half = System.Half;
 
 namespace AquaModelLibrary.Data.BluePoint.CMSH

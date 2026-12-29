@@ -1,4 +1,4 @@
-﻿namespace AquaModelLibrary.Data.DataTypes
+﻿namespace AquaModelLibrary.Helpers.DataTypes
 {
     public struct Vector3Int
     {

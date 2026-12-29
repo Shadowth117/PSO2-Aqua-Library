@@ -1,8 +1,8 @@
 ﻿using System.Text;
 using System.Text.Json.Serialization;
-using static AquaModelLibrary.Data.DataTypes.SetLengthStrings.SetLengthHelper;
+using static AquaModelLibrary.Helpers.DataTypes.SetLengthStrings.SetLengthHelper;
 
-namespace AquaModelLibrary.Data.DataTypes.SetLengthStrings
+namespace AquaModelLibrary.Helpers.DataTypes.SetLengthStrings
 {
     public unsafe struct PSO2String
     {
@@ -118,19 +118,10 @@ namespace AquaModelLibrary.Data.DataTypes.SetLengthStrings
             return unfixedBytes;
         }
 
-        public unsafe string GetString()
+        public string GetString()
         {
             fixed (byte* arr = stringArray)
             {
-                string finalText;
-
-                int end = GetLength();
-                byte[] text = new byte[end];
-                for (int i = 0; i < end; i++)
-                {
-                    text[i] = stringArray[i];
-                }
-                finalText = Encoding.UTF8.GetString(text);
                 return GetPSO2String(arr, GetLength());
             }
         }

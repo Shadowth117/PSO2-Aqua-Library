@@ -401,7 +401,7 @@ namespace AquaModelLibrary.Core.BluePoint
                 for(int j = 0; j < triangles.Count; j++)
                 {
                     var face = triangles[j];
-                    faceData.faceList.Add(new Data.DataTypes.Vector3Int((int)face.X + nextVertIndex, (int)face.Y + nextVertIndex, (int)face.Z + nextVertIndex));
+                    faceData.faceList.Add(new Helpers.DataTypes.Vector3Int((int)face.X + nextVertIndex, (int)face.Y + nextVertIndex, (int)face.Z + nextVertIndex));
                     faceIndexCount += 3;
 
                     List<Vector3> vertices = new List<Vector3>();
@@ -754,7 +754,7 @@ namespace AquaModelLibrary.Core.BluePoint
                 int faceCount = mesh.vertData.positionList.Count;
                 for (int i = 0; i < faceCount; i += 3)
                 {
-                    mesh.faceData.faceList.Add(AquaModelLibrary.Data.DataTypes.Vector3Int.CreateVec3Int(i, i + 1, i + 2));
+                    mesh.faceData.faceList.Add(AquaModelLibrary.Helpers.DataTypes.Vector3Int.CreateVec3Int(i, i + 1, i + 2));
                 }
 
                 //Assume mat face stuff is bad

@@ -1,4 +1,4 @@
-﻿using AquaModelLibrary.Data.DataTypes;
+﻿using AquaModelLibrary.Helpers.DataTypes;
 using AquaModelLibrary.Data.NNStructs.Structures;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaNodeData;

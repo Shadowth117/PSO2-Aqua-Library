@@ -1,8 +1,8 @@
 ﻿using System.Text;
 using System.Text.Json.Serialization;
-using static AquaModelLibrary.Data.DataTypes.SetLengthStrings.SetLengthHelper;
+using static AquaModelLibrary.Helpers.DataTypes.SetLengthStrings.SetLengthHelper;
 
-namespace AquaModelLibrary.Data.DataTypes.SetLengthStrings
+namespace AquaModelLibrary.Helpers.DataTypes.SetLengthStrings
 {
 
     public unsafe struct NGSShaderString

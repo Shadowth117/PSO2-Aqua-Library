@@ -1,6 +1,6 @@
 ﻿using System.Runtime.InteropServices;
 
-namespace AquaModelLibrary.Data.DataTypes.SetLengthStrings
+namespace AquaModelLibrary.Helpers.DataTypes.SetLengthStrings
 {
     public unsafe class SetLengthHelper
     {
