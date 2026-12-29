@@ -1,5 +1,4 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
-using System.Runtime.CompilerServices;
 
 namespace AquaModelLibrary.Data.BluePoint.CGPR
 {
@@ -30,9 +29,9 @@ namespace AquaModelLibrary.Data.BluePoint.CGPR
             name = new BPStringMini(sr, era);
             unkInt0 = sr.Read<int>();
             var count = sr.Read<int>();
-            for(int i = 0; i < count; i++)
+            for (int i = 0; i < count; i++)
             {
-                properties.Add(new CGPRMetadataProperty() { guid = sr.ReadBytesSeek(0x10), value = sr.Read<int>()} );
+                properties.Add(new CGPRMetadataProperty() { guid = sr.ReadBytesSeek(0x10), value = sr.Read<int>() });
             }
             unkInt1 = sr.Read<int>();
         }

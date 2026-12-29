@@ -1,6 +1,5 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
-using System.Buffers.Binary;
 using System.Numerics;
 using static AquaModelLibrary.Data.BluePoint.CMSH.CMSHMorphMapping;
 
@@ -27,28 +26,22 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
             sr.Seek(size, System.IO.SeekOrigin.Current);
         }
 
-        public class MorphDelta
+        public Dictionary<int, Dictionary<int, Vector3>> DecodeChannels(List<MorphMapping> morphMapList)
         {
-            public int channelId = -1;
-            public Dictionary<int, Vector3> vertexDeltaDict = new();
-        }
-
-        public Dictionary<int, MorphDelta> DecodeChannels(List<MorphMapping> morphMapList)
-        {
-            var deltaDict = new Dictionary<int, MorphDelta>();
+            var deltaDict = new Dictionary<int, Dictionary<int, Vector3>>();
             foreach (var mapping in morphMapList)
             {
                 if (!deltaDict.TryGetValue(mapping.channelId, out var morphDelta))
                 {
-                    deltaDict[mapping.channelId] = morphDelta = new MorphDelta { channelId = mapping.channelId };
+                    deltaDict[mapping.channelId] = morphDelta = new Dictionary<int, Vector3>();
                 }
                 foreach (var (vertId, offset) in mapping.vertDeltaOffsets)
                 {
                     var delta = DecodeDelta(BitConverter.ToUInt32(buffer, offset));
                     // In the case that there's somehow a dupe entry, the first for that mapping is used 
-                    if (!morphDelta.vertexDeltaDict.ContainsKey(vertId))
+                    if (!morphDelta.ContainsKey(vertId))
                     {
-                        morphDelta.vertexDeltaDict[vertId] = delta;
+                        morphDelta[vertId] = delta;
                     }
                 }
             }

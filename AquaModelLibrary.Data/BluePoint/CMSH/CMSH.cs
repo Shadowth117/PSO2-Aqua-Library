@@ -1,7 +1,6 @@
 ﻿using AquaModelLibrary.Helpers.Extensions;
 using AquaModelLibrary.Helpers.Readers;
 using System.Numerics;
-using static AquaModelLibrary.Data.BluePoint.CMSH.CMSHDeltas;
 
 namespace AquaModelLibrary.Data.BluePoint.CMSH
 {
@@ -17,10 +16,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
         public CMSHBoneData boneData = null;
         public CFooter footerData;
 
-        public CMSH()
-        {
-
-        }
+        public CMSH() { }
 
         public CMSH(byte[] file)
         {
@@ -114,9 +110,13 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
             }
         }
 
-        public Dictionary<int, MorphDelta> GetMorphDelta()
+        public Dictionary<int, Dictionary<int, Vector3>> GetMorphDelta()
         {
-            return morphDeltas.DecodeChannels(morphMapping.GetProcessedMorphMapping());
+            if(morphMapping != null)
+            {
+                return morphDeltas.DecodeChannels(morphMapping.GetProcessedMorphMapping());
+            }
+            return new Dictionary<int, Dictionary<int, Vector3>>();
         }
 
         private void Read(BufferedStreamReaderBE<MemoryStream> sr)
@@ -139,7 +139,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
                 if ((header.variantFlag & 0x1) > 0)
                 {
                     byte[] test = sr.ReadBytes(sr.Position + 1, 1);
-                    if (test[0] != '$' && !(header.variantFlag == 0x1 && (header.variantFlag2 & 0x80) != 0))
+                    if (test[0] != '$' && !(header.variantFlag == 0x1 && header.variantFlag2 == 0xA))
                     {
                         unkdata2 = new CMSHUnkData2(sr);
                     }

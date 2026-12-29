@@ -1495,6 +1495,14 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
                     vertWeightsNGS[i] = new ushort[4];
                 }
             }
+            if(modelVtxl.blendTargetDeltas.Count > 0)
+            {
+                foreach(var deltaSet in blendTargetDeltas)
+                {
+                    int start = deltaSet.Count;
+                    deltaSet.AddRange(new Vector3[vertCount]);
+                }
+            }
         }
 
         public static void CopyVertex(VTXL sourceVTXL, VTXL destinationVTXL, int sourceIndex, int destinationIndex)
@@ -1626,6 +1634,20 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
             if (sourceVTXL.trueVertWeightIndices.Count > sourceIndex)
             {
                 destinationVTXL.trueVertWeightIndices[destinationIndex] = (int[])sourceVTXL.trueVertWeightIndices[sourceIndex].Clone();
+            }
+            if (sourceVTXL.blendTargetDeltas.Count > 0)
+            {
+                for(int i = 0; i < destinationVTXL.blendTargetDeltas.Count; i++)
+                {
+                    var morphIndex = sourceVTXL.blendTargetChannelNames.IndexOf(destinationVTXL.blendTargetChannelNames[i]);
+                    if (morphIndex != -1)
+                    {
+                        if(sourceVTXL.blendTargetDeltas[morphIndex].Count > sourceIndex)
+                        {
+                            destinationVTXL.blendTargetDeltas[morphIndex][destinationIndex] = sourceVTXL.blendTargetDeltas[morphIndex][sourceIndex];
+                        }
+                    }
+                }
             }
         }
 
@@ -1759,6 +1781,26 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
             {
                 destinationVTXL.trueVertWeightIndices.Add((int[])sourceVTXL.trueVertWeightIndices[sourceIndex].Clone());
             }
+            if (sourceVTXL.blendTargetDeltas.Count > 0)
+            {
+                //Make sure they actually exist to insert into
+                for (int i = 0; i < sourceVTXL.blendTargetDeltas.Count; i++)
+                {
+                    if (!destinationVTXL.blendTargetChannelNames.Contains(sourceVTXL.blendTargetChannelNames[i]))
+                    {
+                        destinationVTXL.blendTargetChannelNames.Add(sourceVTXL.blendTargetChannelNames[i]);
+                        destinationVTXL.blendTargetDeltas.Add(new List<Vector3>());
+                    }
+                }
+                for (int i = 0; i < destinationVTXL.blendTargetDeltas.Count; i++)
+                {
+                    var morphIndex = sourceVTXL.blendTargetChannelNames.IndexOf(destinationVTXL.blendTargetChannelNames[i]);
+                    if (sourceVTXL.blendTargetDeltas[morphIndex].Count > sourceIndex)
+                    {
+                        destinationVTXL.blendTargetDeltas[morphIndex].Add(sourceVTXL.blendTargetDeltas[morphIndex][sourceIndex]);
+                    }
+                }
+            }
         }
 
         public static void AppendAllVertices(VTXL sourceVTXL, VTXL destinationVTXL)
@@ -1800,6 +1842,11 @@ namespace AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData
             destinationVTXL.trueVertWeights.AddRange(sourceVTXL.trueVertWeights);
             destinationVTXL.trueVertWeightIndices.AddRange(sourceVTXL.trueVertWeightIndices.ConvertAll(wt => (int[])wt.Clone()));
             destinationVTXL.edgeVerts.AddRange(sourceVTXL.edgeVerts.ConvertAll(ev => (ushort)(destinationVTXL.vertPositions.Count - 1 + ev)));
+            destinationVTXL.blendTargetChannelNames.AddRange(sourceVTXL.blendTargetChannelNames);
+            foreach(var deltaSet in sourceVTXL.blendTargetDeltas)
+            {
+                destinationVTXL.blendTargetDeltas.Add(deltaSet.ToList());
+            }
         }
 
         public static bool IsSameVertex(VTXL vtxl, int vertIndex, VTXL vtxl2, int vertIndex2)

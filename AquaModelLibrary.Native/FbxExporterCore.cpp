@@ -831,10 +831,10 @@ namespace AquaModelLibrary::Objects::Processing::Fbx
                                         lCurve->KeyModifyBegin();
                                         for (int m = 0; m < morphData->weightKeyFrames->Count; m++)
                                         {
-                                            FbxTime keyTime;
-                                            keyTime.SetSecondDouble(morphData->weightTimes[m]);
-                                            int keyIndex = lCurve->KeyAdd(keyTime);
-                                            lCurve->KeySet(keyIndex, keyTime,
+                                            FbxTime lTime;
+                                            lTime.SetFrame(morphData->weightTimes[m]);
+                                            int keyIndex = lCurve->KeyAdd(lTime);
+                                            lCurve->KeySet(keyIndex, lTime,
                                                 morphData->weightKeyFrames[m] * 100.0f,
                                                 FbxAnimCurveDef::eInterpolationLinear);
                                         }

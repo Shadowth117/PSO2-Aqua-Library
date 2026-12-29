@@ -1,13 +1,14 @@
 ﻿using AquaModelLibrary.Data.BluePoint.CGPR;
 using AquaModelLibrary.Helpers.Readers;
-using UnluacNET;
 
 namespace AquaModelLibrary.Data.BluePoint.CMDL
 {
+    /// <summary>
+    /// Special CGPRObject based files that contain model information
+    /// </summary>
     public class CMDL
     {
         public bool wasCompressed = false;
-        public CMDLMagic magic;
         public CGPRObject mainObject = null;
         public CGPRObject secondObject = null;
         public CFooter footer;
@@ -30,30 +31,37 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL
 
         private void Read(BufferedStreamReaderBE<MemoryStream> sr)
         {
-            magic = sr.Peek<CMDLMagic>();
-            mainObject = CGPRObject.ReadObject(sr, BPEra.None);
-            secondObject = CGPRObject.ReadObject(sr, mainObject.era);
+            sr.Seek(sr.BaseStream.Length - 0xC, SeekOrigin.Begin);
             footer = sr.Read<CFooter>();
+            sr.Seek(0x0, SeekOrigin.Begin);
+            mainObject = new CGPRObject(sr, footer.version == 0x77 ? BPEra.DemonsSouls : BPEra.SOTC);
+            secondObject = new CGPRObject(sr, mainObject.era);
         }
+
         public List<string> GetCMeshReferences()
         {
             List<string> cmeshReferences = new List<string>();
-            switch (magic)
+            switch (mainObject.mainHeader.magic)
             {
-                case CMDLMagic.SOTC:
-                case CMDLMagic.DeSR:
-                    foreach (var obj in ((CMDLContainer_Object)mainObject).subObjects)
+                case (uint)CMDLMagic.SOTC:
+                case (uint)CMDLMagic.DeSR:
+                    foreach (var obj in mainObject.subObjects)
                     {
-                        if (obj.magic == CGPRSubMagic.x8259284A || obj.magic == CGPRSubMagic.x0AF1EECC)
+                        if (obj.DeSmagic == CGPRDeSSubMagic.x8259284A || obj.SOTCmagic == CGPRSOTCSubMagic.x0AF1EECC)
                         {
                             foreach (var set in ((CGPRMultiSubObjectArray_SubObject)obj).subObjectsList)
                             {
                                 foreach(var setpiece in set.subObjects)
                                 {
-                                    switch (setpiece.magic)
+                                    switch (setpiece.DeSmagic)
                                     {
-                                        case CGPRSubMagic.x68955D41:
-                                        case CGPRSubMagic.xDC55E007:
+                                        case CGPRDeSSubMagic.Mesh:
+                                            cmeshReferences.Add(((CGPRString_SubObject)setpiece).dataString.str);
+                                            break;
+                                    }
+                                    switch(setpiece.SOTCmagic)
+                                    {
+                                        case CGPRSOTCSubMagic.x68955D41:
                                             cmeshReferences.Add(((CGPRString_SubObject)setpiece).dataString.str);
                                             break;
                                     }
@@ -68,35 +76,43 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL
 
             return cmeshReferences;
         }
+
         public Dictionary<string, string> GetCMATMaterialMap()
         {
             Dictionary<string, string> cmatMap = new Dictionary<string, string>();
-            switch (magic)
+            switch (mainObject.mainHeader.magic)
             {
-                case CMDLMagic.SOTC:
-                case CMDLMagic.DeSR:
-                    foreach(var obj in ((CMDLContainer_Object)mainObject).subObjects)
+                case (uint)CMDLMagic.SOTC:
+                case (uint)CMDLMagic.DeSR:
+                    foreach(var obj in mainObject.subObjects)
                     {
-                        if(obj.magic == CGPRSubMagic.xD4E77FA8 || obj.magic == CGPRSubMagic.x256BD189)
+                        if(obj.DeSmagic == CGPRDeSSubMagic.MaterialOverrideTable || obj.SOTCmagic == CGPRSOTCSubMagic.x256BD189)
                         {
-                            foreach(var subObj in ((CGPRSubObjectArray_SubObject)obj).subObjects)
+                            foreach(var subObj in ((CGPRCountedSubObjectArray_SubObject)obj).subObjects)
                             {
-                                if (subObj.magic == CGPRSubMagic.x89DBCCD3 || subObj.magic == CGPRSubMagic.x1694E619)
+                                if (subObj.DeSmagic == CGPRDeSSubMagic.Materials || subObj.SOTCmagic == CGPRSOTCSubMagic.x89DBCCD3)
                                 {
-                                    foreach (var set in ((CGPRMultiSubObjectArray_SubObject)subObj).subObjectsList)
+                                    foreach (var set in ((CGPRMultiPropertyArray_SubObject)subObj).subObjectsList)
                                     {
                                         string matName = null;
                                         string matFile = null;
-                                        foreach (var finalObj in set.subObjects)
+                                        foreach (var finalObj in set)
                                         {
-                                            switch(finalObj.magic)
+                                            switch(finalObj.DeSmagic)
                                             {
-                                                case CGPRSubMagic.xC317C885:
-                                                case CGPRSubMagic.x804FDBCB:
+                                                case CGPRDeSSubMagic.Material:
                                                     matName = ((CGPRString_SubObject)finalObj).dataString.str;
                                                     break;
-                                                case CGPRSubMagic.x587568C3:
-                                                case CGPRSubMagic.x3B129F82:
+                                                case CGPRDeSSubMagic.Asset:
+                                                    matFile = ((CGPRString_SubObject)finalObj).dataString.str;
+                                                    break;
+                                            }
+                                            switch (finalObj.SOTCmagic)
+                                            {
+                                                case CGPRSOTCSubMagic.xC317C885:
+                                                    matName = ((CGPRString_SubObject)finalObj).dataString.str;
+                                                    break;
+                                                case CGPRSOTCSubMagic.x587568C3:
                                                     matFile = ((CGPRString_SubObject)finalObj).dataString.str;
                                                     break;
                                             }
@@ -121,11 +137,12 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL
         public string GetCPIDPath()
         {
             string cpidPath = null;
-            foreach(var obj in ((CMDLContainer_Object)mainObject).subObjects)
+            foreach(var obj in (mainObject).subObjects)
             {
-                if(obj.magic == CGPRSubMagic.x56C23AA0)
+                if(obj.SOTCmagic == CGPRSOTCSubMagic.x56C23AA0)
                 {
                     cpidPath = ((CGPRString_SubObject)obj).dataString.str;
+                    break;
                 }
             }
 
@@ -139,14 +156,14 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL
         {
             cclmPath = null;
             hqCclmPath = null;
-            foreach (var obj in ((CMDLContainer_Object)mainObject).subObjects)
+            foreach (var obj in (mainObject).subObjects)
             {
-                switch(obj.magic)
+                switch(obj.SOTCmagic)
                 {
-                    case CGPRSubMagic.xF23E68B7:
+                    case CGPRSOTCSubMagic.xF23E68B7:
                         cclmPath = ((CGPRString_SubObject)obj).dataString.str;
                         break;
-                    case CGPRSubMagic.x733AC6C8:
+                    case CGPRSOTCSubMagic.x733AC6C8:
                         hqCclmPath = ((CGPRString_SubObject)obj).dataString.str;
                         break;
                 }

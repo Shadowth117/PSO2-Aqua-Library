@@ -784,10 +784,16 @@ namespace AquaModelLibrary.Core.General
                 preTransformVerts = true;
             }
             SharpAssimp.AssimpContext context = new SharpAssimp.AssimpContext();
+            //Assimp just does what it wants and removes bones if they're not attached to something regardless of these settings because.... why not? Beyond obnoxious.
+            context.SetConfig(new SharpAssimp.Configs.DeboneAllOrNoneConfig(true));
+            context.SetConfig(new SharpAssimp.Configs.RemoveEmptyBonesConfig(false));
+            context.SetConfig(new SharpAssimp.Configs.FBXConvertToMetersConfig(false));
+            
             context.SetConfig(new SharpAssimp.Configs.FBXPreservePivotsConfig(preserveFBXPivots));
             var postProcessSteps = GetPostProcessSteps(preTransformVerts);
 
             SharpAssimp.Scene aiScene = context.ImportFile(initialFilePath, postProcessSteps);
+            //SharpAssimp.Scene aiScene = context.ImportFile(initialFilePath, SharpAssimp.PostProcessSteps.None);
             double baseScale = SetAssimpScale(aiScene);
 
             AquaObject aqp = new AquaObject();
