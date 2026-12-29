@@ -450,7 +450,7 @@ namespace AquaModelLibrary.Data.Capcom.MonsterHunter
             node.nextSiblingId = sr.ReadBE<int>();
             node.scale = sr.ReadBEV3();
             node.pad0 = sr.ReadBE<float>();
-            node.rotation = new Vector3Int.Vec3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
+            node.rotation = new Vector3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
             node.rotationIntProcessed = new Vector3((float)(((double)node.rotation.X / int.MaxValue) * (360.0)), (float)(((double)node.rotation.Y / int.MaxValue) * (360.0)), (float)(((double)node.rotation.Z / int.MaxValue) * (360.0)));
             sr.Seek(-0xC, SeekOrigin.Current);
             node.rotationUint = new uint[] { sr.ReadBE<uint>(), sr.ReadBE<uint>(), sr.ReadBE<uint>()};
@@ -483,7 +483,7 @@ namespace AquaModelLibrary.Data.Capcom.MonsterHunter
 
             public Vector3 scale;
             public float pad0;
-            public Vector3Int.Vec3Int rotation;
+            public Vector3Int rotation;
             public Vector3 rotationIntProcessed;
             public uint[] rotationUint = null;
             public Vector3 rotationUintProcessed;

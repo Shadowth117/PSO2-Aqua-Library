@@ -1,4 +1,5 @@
-﻿using AquaModelLibrary.Data.PSO2.Aqua;
+﻿using AquaModelLibrary.Data.DataTypes;
+using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaNodeData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData.Intermediary;
@@ -153,18 +154,18 @@ namespace AquaModelLibrary.Core.FromSoft.MetalWolfChaos
                 for (int f = faceSet.StartIndex; f < faceSet.StartIndex + faceSet.IndexCount - 2; f++)
                 {
                     VTXL faceVtxl = new VTXL();
-                    Vec3Int triIndices;
+                    Vector3Int triIndices;
 
                     //When index is odd, flip
                     MDL0.Vertex vertA, vertB, vertC;
                     bool currentFlip = flip;
                     if (flip)
                     {
-                        triIndices = new Vec3Int(model.Indices[f + 2], model.Indices[f + 1], model.Indices[f]);
+                        triIndices = new Vector3Int(model.Indices[f + 2], model.Indices[f + 1], model.Indices[f]);
                     }
                     else
                     {
-                        triIndices = new Vec3Int(model.Indices[f], model.Indices[f + 1], model.Indices[f + 2]);
+                        triIndices = new Vector3Int(model.Indices[f], model.Indices[f + 1], model.Indices[f + 2]);
                     }
                     vertA = vertices[triIndices.X];
                     vertB = vertices[triIndices.Y];
@@ -411,18 +412,18 @@ namespace AquaModelLibrary.Core.FromSoft.MetalWolfChaos
                 for (int f = faceSet.StartIndex; f < faceSet.StartIndex + faceSet.IndexCount - 2; f++)
                 {
                     VTXL faceVtxl = new VTXL();
-                    Vec3Int triIndices;
+                    Vector3Int triIndices;
 
                     //When index is odd, flip
                     MDL.Vertex vertA, vertB, vertC;
                     bool currentFlip = flip;
                     if (flip)
                     {
-                        triIndices = new Vec3Int(model.Indices[f + 2], model.Indices[f + 1], model.Indices[f]);
+                        triIndices = new Vector3Int(model.Indices[f + 2], model.Indices[f + 1], model.Indices[f]);
                     }
                     else
                     {
-                        triIndices = new Vec3Int(model.Indices[f], model.Indices[f + 1], model.Indices[f + 2]);
+                        triIndices = new Vector3Int(model.Indices[f], model.Indices[f + 1], model.Indices[f + 2]);
                     }
                     vertA = vertices[triIndices.X];
                     vertB = vertices[triIndices.Y];

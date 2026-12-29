@@ -1,5 +1,4 @@
 ﻿using AquaModelLibrary.Helpers;
-using AquaModelLibrary.Helpers.Extensions;
 using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
 using System.Numerics;

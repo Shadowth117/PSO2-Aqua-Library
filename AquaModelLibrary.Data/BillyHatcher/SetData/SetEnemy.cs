@@ -35,7 +35,7 @@ namespace AquaModelLibrary.Data.BillyHatcher.SetData
                 SetEnemy setEnemy = new SetEnemy();
                 setEnemy.enemyId = sr.ReadBE<int>();
                 setEnemy.Position = sr.ReadBEV3();
-                setEnemy.BAMSRotation = new Vector3Int.Vec3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
+                setEnemy.BAMSRotation = new Vector3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
                 setEnemy.int_1C = sr.ReadBE<int>();
                 setEnemy.int_20 = sr.ReadBE<int>();
                 setEnemy.int_24 = sr.ReadBE<int>();
@@ -86,7 +86,7 @@ namespace AquaModelLibrary.Data.BillyHatcher.SetData
     {
         public int enemyId;
         public Vector3 Position;
-        public Vector3Int.Vec3Int BAMSRotation;
+        public Vector3Int BAMSRotation;
         public int int_1C;
 
         public int int_20;

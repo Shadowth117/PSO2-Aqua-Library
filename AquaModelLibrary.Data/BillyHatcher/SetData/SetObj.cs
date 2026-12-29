@@ -31,7 +31,7 @@ namespace AquaModelLibrary.Data.BillyHatcher.SetData
                 SetObj setObj = new SetObj();
                 setObj.objectId = sr.ReadBE<int>();
                 setObj.Position = sr.ReadBEV3();
-                setObj.BAMSRotation = new Vector3Int.Vec3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
+                setObj.BAMSRotation = new Vector3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>());
                 setObj.intProperty1 = sr.ReadBE<int>();
                 setObj.intProperty2 = sr.ReadBE<int>();
                 setObj.intProperty3 = sr.ReadBE<int>();
@@ -82,7 +82,7 @@ namespace AquaModelLibrary.Data.BillyHatcher.SetData
     {
         public int objectId;
         public Vector3 Position;
-        public Vector3Int.Vec3Int BAMSRotation;
+        public Vector3Int BAMSRotation;
         public int intProperty1;
         
         public int intProperty2;

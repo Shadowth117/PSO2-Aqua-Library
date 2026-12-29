@@ -4,7 +4,6 @@ using AquaModelLibrary.Helpers;
 using AquaModelLibrary.Helpers.Extensions;
 using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
-using Pfim;
 using static AquaModelLibrary.Helpers.DDS.DirectXTexUtility;
 
 namespace AquaModelLibrary.Data.BluePoint.CTXR

@@ -90,9 +90,9 @@ namespace AquaModelLibrary.Data.Ninja.Model.XJ
 		}
 
 		//Nobody ever worked out the real way to read these types of strips so these will be returned double sided
-		public List<Vector3Int.Vec3Int> GetTriangles()
+		public List<Vector3Int> GetTriangles()
 		{
-			List<Vector3Int.Vec3Int> tris = new List<Vector3Int.Vec3Int>();
+			List<Vector3Int> tris = new List<Vector3Int>();
 			for(int i = 0; i < stripIndices.Length - 4; i += 2)
 			{
 				var a = BitConverter.ToUInt16(stripIndices, i);
@@ -104,8 +104,8 @@ namespace AquaModelLibrary.Data.Ninja.Model.XJ
 					continue;
 				}
 
-				tris.Add(new Vector3Int.Vec3Int(a, b, c));
-				tris.Add(new Vector3Int.Vec3Int(a, c, b));
+				tris.Add(new Vector3Int(a, b, c));
+				tris.Add(new Vector3Int(a, c, b));
 			}
 
 			return tris;

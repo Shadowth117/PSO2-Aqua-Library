@@ -1,7 +1,5 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers.Writers;
-using UnluacNET;
-using static AquaModelLibrary.Data.BillyHatcher.PolyAnim.DataChunks;
 
 namespace AquaModelLibrary.Data.BluePoint.CSKL
 {

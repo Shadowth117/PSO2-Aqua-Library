@@ -4,7 +4,8 @@ using AquaModelLibrary.Helpers.Writers;
 using System.Diagnostics;
 using System.Numerics;
 using System.Text;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+//using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 
 namespace AquaModelLibrary.Data.BluePoint.CMSH
 {
@@ -159,7 +160,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
                     var uvList = new List<Vector2>();
                     for (int v = 0; v < vertCount; v++)
                     {
-                        uvList.Add(new Vector2(sr.Read<Half>(), sr.Read<Half>()));
+                        uvList.Add(new Vector2((float)sr.Read<Half>(), (float)sr.Read<Half>()));
                     }
                     uvDict.Add(dataMagic, uvList);
                     break;
@@ -308,8 +309,8 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
                         var uvs = uvDict[vertDefs[i].dataMagic];
                         foreach(var uv in uvs)
                         {
-                            outBytes.AddValue(Half.GetBits((Half)uv.X));
-                            outBytes.AddValue(Half.GetBits((Half)uv.Y));
+                            outBytes.AddValue(BitConverter.HalfToUInt16Bits((Half)uv.X));
+                            outBytes.AddValue(BitConverter.HalfToUInt16Bits((Half)uv.Y));
                         }
                         break;
                     case VertexMagic.BONI:
@@ -526,7 +527,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
             return qut0;
         }
 
-        public float GetSizeFloat(List<Vector3Int.Vec3Int> faceList, out List<float> satValues)
+        public float GetSizeFloat(List<Vector3Int> faceList, out List<float> satValues)
         {
             double sizeFloat = 0;
             List<double> tempTotals = new(); 
@@ -549,7 +550,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
         /// <summary>
         /// QUT0 values require tangents to be generated. While normals will likely already exist for the model, they're a biproduct of generating tangents
         /// </summary>
-        public static void GenerateNormalsAndTangents(List<Vector3> positions, List<Vector3Int.Vec3Int> faces, List<Vector2>? uvs, out List<Vector3> normals, out List<Vector3> tangents)
+        public static void GenerateNormalsAndTangents(List<Vector3> positions, List<Vector3Int> faces, List<Vector2>? uvs, out List<Vector3> normals, out List<Vector3> tangents)
         {
             int vertCount = positions.Count;
             normals = new List<Vector3>(vertCount);

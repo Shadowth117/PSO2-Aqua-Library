@@ -1,9 +1,36 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
-using System.Diagnostics;
 using System.Text;
 
 namespace AquaModelLibrary.Data.BluePoint.CMAT
 {
+    public enum CMATChunkKind : byte
+    {
+        FloatParams = 0,    
+        HLIf = 1,           
+        BindingList = 2,    
+        ScalarPairs = 3,    
+        Terminator = 4,     
+        Unknown = 5,        
+    }
+    public enum CMATParam : uint
+    {
+        HLIf = 0x66494C48,
+        GLOBALFXFADEOUT_RADIUS_INNER = 0x4D3C9136,  
+        GLOBALFXFADEOUT_RADIUS_OUTER = 0x94C40B5D,   
+        GLOBALFXFADEOUT_DYNAMICENABLE = 0xCC3898D3,  
+        GLOWOFF = 0x53E06041,                        
+        ALPHA_BLEND_VALUE = 0x81EED4A1,
+        ALPHA_TRANSITION_VALUE = 0xE605A0B9,
+        BLOOD_BLEND_VALUE = 0x0D937EBD,
+        SCORCHED_BLEND_VALUE = 0x12705A9A,
+        FIRE_BLEND_VALUE = 0x6457A10B,
+        WET_TEXTURE = 0x073F6B23,                    
+        SIM_VISUAL_STATE = 0x8CAE31EB,               
+        SIM_LOCAL_TO_TEX = 0xA33489A6,               
+        BORDER_COLOR = 0xCA0834EF,                   
+        BORDER_SIZE = 0xD44790C9,                    
+    }
+
     public struct CMTLMeta0
     {
         public int unk0;
@@ -95,7 +122,6 @@ namespace AquaModelLibrary.Data.BluePoint.CMAT
                     for (int i = 0; i < texCount2; i++)
                     {
                         byte texLen = sr.Read<byte>();
-                        //Debug.WriteLine($"{texLen}");
                         texNames.Add(Encoding.UTF8.GetString(sr.ReadBytes(sr.Position, texLen)));
                         sr.Seek(texLen, System.IO.SeekOrigin.Current);
                     }

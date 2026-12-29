@@ -1,5 +1,4 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
-using System.Text;
 
 namespace AquaModelLibrary.Data.BluePoint.CRMP
 {

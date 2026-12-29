@@ -1,15 +1,15 @@
-﻿using AquaModelLibrary.Data.PSO2.Aqua;
+﻿using AquaModelLibrary.Data.DataTypes;
+using AquaModelLibrary.Data.NNStructs.Structures;
+using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaNodeData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData.Intermediary;
-using AquaModelLibrary.Helpers.Readers;
 using AquaModelLibrary.Helpers;
-using AquaModelLibrary.Data.NNStructs.Structures;
+using AquaModelLibrary.Helpers.Readers;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Numerics;
 using System.Text;
-using static AquaModelLibrary.Data.DataTypes.Vector3Int;
 
 namespace AquaModelLibrary.Data.NNStructs
 {
@@ -628,7 +628,7 @@ namespace AquaModelLibrary.Data.NNStructs
             public short NODE_SIBLING;
 
             public Vector3 NODE_TRN;
-            public Vec3Int NODE_ROT;
+            public Vector3Int NODE_ROT;
             public Vector3 NODE_SCL;
             // 4x4 Matrix NODE_INVINIT_MTX     
             public Vector4 m1;

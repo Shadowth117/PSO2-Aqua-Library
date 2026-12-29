@@ -1,6 +1,6 @@
 ﻿using AquaModelLibrary.Helpers.Readers;
 using System.Numerics;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 
 namespace AquaModelLibrary.Data.BluePoint.CANI.DataGroups
 {
@@ -123,10 +123,10 @@ namespace AquaModelLibrary.Data.BluePoint.CANI.DataGroups
                         switch(transformType)
                         {
                             case 0x0:
-                                scales[boneIndex] = new Vector4(sr.Read<Half>(), sr.Read<Half>(), sr.Read<Half>(), 0);
+                                scales[boneIndex] = new Vector4((float)sr.Read<Half>(), (float)sr.Read<Half>(), (float)sr.Read<Half>(), 0);
                                 break;
                             case 0x20:
-                                positions[boneIndex] = new Vector4(sr.Read<Half>(), sr.Read<Half>(), sr.Read<Half>(), 0);
+                                positions[boneIndex] = new Vector4((float)sr.Read<Half>(), (float)sr.Read<Half>(), (float)sr.Read<Half>(), 0);
                                 break;
                         }
                         break;
@@ -365,9 +365,9 @@ namespace AquaModelLibrary.Data.BluePoint.CANI.DataGroups
             {
                 case CANIGroupType.Dynamic0x1A_HalfVec3:
                     valuesListList[channelIndex].Add(new Vector4(
-                        Half.ToHalf((ushort)((lowValue >> 0) & 0xFFFF)),
-                        Half.ToHalf((ushort)((lowValue >> 16) & 0xFFFF)),
-                        Half.ToHalf((ushort)((lowValue >> 32) & 0xFFFF)),
+                        (float)BitConverter.UInt16BitsToHalf((ushort)((lowValue >> 0) & 0xFFFF)),
+                        (float)BitConverter.UInt16BitsToHalf((ushort)((lowValue >> 16) & 0xFFFF)),
+                        (float)BitConverter.UInt16BitsToHalf((ushort)((lowValue >> 32) & 0xFFFF)),
                         0));
                     break;
                 case CANIGroupType.Dynamic0x1B_Vec3:

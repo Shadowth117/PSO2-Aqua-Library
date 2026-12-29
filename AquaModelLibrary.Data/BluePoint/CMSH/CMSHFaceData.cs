@@ -10,7 +10,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
         public int indexCount;
 
         //If vertCount exceeds 0xFFFF, these are ints
-        public List<Vector3Int.Vec3Int> faceList = new List<Vector3Int.Vec3Int>();
+        public List<Vector3Int> faceList = new List<Vector3Int>();
 
         public CMSHFaceData() {}
 
@@ -25,10 +25,10 @@ namespace AquaModelLibrary.Data.BluePoint.CMSH
                 switch (useInts)
                 {
                     case true:
-                        faceList.Add(Vector3Int.Vec3Int.CreateVec3Int(sr.Read<int>(), sr.Read<int>(), sr.Read<int>()));
+                        faceList.Add(Vector3Int.CreateVec3Int(sr.Read<int>(), sr.Read<int>(), sr.Read<int>()));
                         break;
                     case false:
-                        faceList.Add(Vector3Int.Vec3Int.CreateVec3Int(sr.Read<ushort>(), sr.Read<ushort>(), sr.Read<ushort>()));
+                        faceList.Add(Vector3Int.CreateVec3Int(sr.Read<ushort>(), sr.Read<ushort>(), sr.Read<ushort>()));
                         break;
                 }
             }

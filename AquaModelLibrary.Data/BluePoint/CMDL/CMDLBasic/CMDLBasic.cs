@@ -4,7 +4,7 @@ using AquaModelLibrary.Helpers.Readers;
 using System.Diagnostics;
 using System.Numerics;
 using System.Text;
-using Half = AquaModelLibrary.Data.DataTypes.Half;
+using Half = System.Half;
 
 namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
 {
@@ -16,7 +16,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
         public int magic;
         public int version;
         public CMSHVertexData cmeshVertData = new CMSHVertexData();
-        public List<Vector3Int.Vec3Int> faces = new List<Vector3Int.Vec3Int>();
+        public List<Vector3Int> faces = new List<Vector3Int>();
 
         public CMDLBasic() { }
 
@@ -79,7 +79,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
                         var colors = new List<byte[]>();
                         for (int v = 0; v < vertexCount; v++)
                         {
-                            var colorTemp = new Vector4(sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>());
+                            var colorTemp = new Vector4((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>());
                             colors.Add(new byte[] { (byte)(colorTemp.X * 255), (byte)(colorTemp.Y * 255), (byte)(colorTemp.Z * 255), (byte)(colorTemp.W * 255), });
                         }
                         cmeshVertData.colorDict.Add(vertDef.dataMagic, colors);
@@ -91,7 +91,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
                         var uvList = new List<Vector2>();
                         for (int v = 0; v < vertexCount; v++)
                         {
-                            uvList.Add(new Vector2(sr.ReadBE<Half>(), sr.ReadBE<Half>()));
+                            uvList.Add(new Vector2((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>()));
                         }
                         cmeshVertData.uvDict.Add(vertDef.dataMagic, uvList);
                         break;
@@ -117,7 +117,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
                     case VertexMagic.BONW:
                         for (int v = 0; v < vertexCount; v++)
                         {
-                            cmeshVertData.vertWeights.Add(new Vector4(sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>(), sr.ReadBE<Half>()));
+                            cmeshVertData.vertWeights.Add(new Vector4((float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>(), (float)sr.ReadBE<Half>()));
                         }
                         break;
                     case VertexMagic.SAT_:
@@ -138,7 +138,7 @@ namespace AquaModelLibrary.Data.BluePoint.CMDL.CMDLBasic
             var faceIndexCount = sr.ReadBE<int>();
             for (int i = 0; i < faceIndexCount - 2; i+=3)
             {
-                faces.Add(new Vector3Int.Vec3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>()));
+                faces.Add(new Vector3Int(sr.ReadBE<int>(), sr.ReadBE<int>(), sr.ReadBE<int>()));
             }
             var unk0 = sr.ReadBE<int>();
             if(unk0 != 0)
