@@ -1,5 +1,4 @@
-﻿using AquaModelLibrary.Data.BluePoint.CTXR;
-using AquaModelLibrary.Helpers;
+﻿using AquaModelLibrary.Helpers;
 using AquaModelLibrary.Helpers.Readers;
 using System.Diagnostics;
 using static AquaModelLibrary.Helpers.DDS.DirectXTexUtility;

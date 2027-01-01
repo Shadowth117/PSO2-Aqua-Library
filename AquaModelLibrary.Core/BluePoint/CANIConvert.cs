@@ -1,6 +1,6 @@
 ﻿using AquaModelLibrary.Data.BlueDragon;
-using AquaModelLibrary.Data.BluePoint.CANI;
-using AquaModelLibrary.Data.BluePoint.CSKL;
+using BluePointLib.CANI;
+using BluePointLib.CSKL;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaMotionData;
 using System.Numerics;

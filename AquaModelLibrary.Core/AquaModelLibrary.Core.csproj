@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AquaModelLibrary.Native\AquaModelLibrary.Native.vcxproj" />
     <ProjectReference Include="..\AquaModelLibrary.Data\AquaModelLibrary.Data.csproj" />
+    <ProjectReference Include="..\BPLib\BluePointLib.csproj" />
     <ProjectReference Include="..\SAToolsShared\ArchiveLib\ArchiveLib.csproj" />
     <ProjectReference Include="..\SoulsFormatsNEXT\SoulsFormats\SoulsFormats.csproj" />
   </ItemGroup>

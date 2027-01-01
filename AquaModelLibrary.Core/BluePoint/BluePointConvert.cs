@@ -1,15 +1,16 @@
 ﻿using AquaModelLibrary.Core.General;
-using AquaModelLibrary.Data.BluePoint.CANI;
-using AquaModelLibrary.Data.BluePoint.CMAT;
-using AquaModelLibrary.Data.BluePoint.CMDL;
-using AquaModelLibrary.Data.BluePoint.CMSH;
-using AquaModelLibrary.Data.BluePoint.CSKL;
-using AquaModelLibrary.Data.BluePoint.CTXR;
+using BluePointLib.CANI;
+using BluePointLib.CMAT;
+using BluePointLib.CMDL;
+using BluePointLib.CMSH;
+using BluePointLib.CSKL;
+using BluePointLib.CTXR;
 using AquaModelLibrary.Data.PSO2.Aqua;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaNodeData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData;
 using AquaModelLibrary.Data.PSO2.Aqua.AquaObjectData.Intermediary;
 using AquaModelLibrary.Data.Utility;
+using AquaModelLibrary.Helpers.Utility;
 using AquaModelLibrary.Helpers.MathHelpers;
 using AquaModelLibrary.Helpers.Readers;
 using System.Numerics;
@@ -1002,7 +1003,7 @@ namespace AquaModelLibrary.Core.BluePoint
                 morphTargetCount = (ushort)(morphTargetNames == null ? 0 : morphTargetNames.Count),
                 magic = 0x41480106,
             };
-            cskl.footerData = new Data.BluePoint.CFooter()
+            cskl.footerData = new BluePointLib.CFooter()
             {
                 magic = 0x534B454C,
                 version = 0x19,

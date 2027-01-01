@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.2.32526.322
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ZamboniLib", "ZamboniLib\ZamboniLib\ZamboniLib.csproj", "{84D63988-81DE-4639-8E44-FE5A25EDDC97}"
 EndProject
@@ -24,6 +24,8 @@ EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "AquaModelLibrary.Native", "AquaModelLibrary.Native\AquaModelLibrary.Native.vcxproj", "{2C3B66BB-F1A9-4513-AB63-570D7687C6A7}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NvTriStripDotNet", "NvTriStrip.Net\NvTriStripDotNet\NvTriStripDotNet.csproj", "{66B926EE-FF73-42BE-A27E-CBCB333A4C07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BluePointLib", "BPLib\BluePointLib.csproj", "{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -155,6 +157,18 @@ Global
 		{66B926EE-FF73-42BE-A27E-CBCB333A4C07}.Release|x64.Build.0 = Release|Any CPU
 		{66B926EE-FF73-42BE-A27E-CBCB333A4C07}.Release|x86.ActiveCfg = Release|Any CPU
 		{66B926EE-FF73-42BE-A27E-CBCB333A4C07}.Release|x86.Build.0 = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|x64.Build.0 = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Debug|x86.Build.0 = Debug|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|x64.ActiveCfg = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|x64.Build.0 = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|x86.ActiveCfg = Release|Any CPU
+		{5027E9C6-4A5E-F177-6DFA-8B9AD29B7C65}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

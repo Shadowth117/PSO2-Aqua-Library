@@ -7,3 +7,6 @@
 [submodule "SoulsFormatsNEXT"]
 	path = SoulsFormatsNEXT
 	url = https://github.com/soulsmods/SoulsFormatsNEXT.git
+[submodule "BPLib"]
+	path = BPLib
+	url = https://github.com/Shadowth117/BluePointLib.git

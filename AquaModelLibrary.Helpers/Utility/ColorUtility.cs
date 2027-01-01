@@ -1,7 +1,7 @@
 ﻿using System.Drawing;
 using System.Numerics;
 
-namespace AquaModelLibrary.Data.Utility
+namespace AquaModelLibrary.Helpers.Utility
 {
     public static class ColorUtility
     {

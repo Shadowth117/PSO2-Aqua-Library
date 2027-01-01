@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Text;
 using static AquaModelLibrary.Helpers.DDS.DirectXTexUtility;
 
-namespace AquaModelLibrary.Data.DirectX
+namespace AquaModelLibrary.Helpers.DDS
 {
     //Rework of the SoulsFormats DDS handling to be used specifically for Aqua
     public class DDS

@@ -1,5 +1,8 @@
-﻿namespace AquaModelLibrary.Data.Utility
+﻿namespace AquaModelLibrary.Helpers.Utility
 {
+    /// <summary>
+    /// Derives playstation 3, 4, and 5 game root paths
+    /// </summary>
     public class PSUtility
     {
         public static string GetPSRootPath(string currentPath)

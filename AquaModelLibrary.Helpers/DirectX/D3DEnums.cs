@@ -1,4 +1,4 @@
-﻿namespace AquaModelLibrary.Data.DirectX
+﻿namespace AquaModelLibrary.Helpers.DirectX
 {
     public enum D3DBLEND : int
     {
